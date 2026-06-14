@@ -1,0 +1,174 @@
+{
+  "name": "Assessment Result Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1sIVqPaIlU7sgdcm8Bfs-HNymGJ0Bm7tK_K_Wgrs4U7k",
+          "mode": "list",
+          "cachedResultName": "General Aptitude Assessment Test Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sIVqPaIlU7sgdcm8Bfs-HNymGJ0Bm7tK_K_Wgrs4U7k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1293173265,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sIVqPaIlU7sgdcm8Bfs-HNymGJ0Bm7tK_K_Wgrs4U7k/edit#gid=1293173265"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c1daf8db-06db-4e04-aca8-ee0e6ff99b21",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ft6C2YWH80s3kbJO",
+          "name": "Google Sheets Trigger OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fa5e5f6d-47e6-4b1f-be83-2e04e3fcd9fa",
+              "leftValue": "={{$json[\"Score\"]}}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "3bda18af-f0a0-4f0d-b54e-a4fedcdb4d41",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"Email address\"]}}",
+        "subject": "Interview Assessment Result",
+        "message": "Hello,  Congratulations!  You have successfully qualified in the aptitude assessment and have been shortlisted for the interview process.  Our team will contact you soon with further details.  Best Regards, Recruitment Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "0355b1d3-58b9-42d5-8525-a5e3c06586fa",
+      "name": "Send a message",
+      "webhookId": "85e83278-ec7e-4cea-b57f-6f8e90cc178d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZB7yH0bAdaEjQ6qc",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"Email address\"]}}",
+        "subject": "Interview Assessment Result",
+        "message": "Hello,  Thank you for taking the aptitude assessment.  After reviewing your results, we regret to inform you that you have not been shortlisted for the next stage of the interview process at this time.  We appreciate your interest and encourage you to apply again for future opportunities.  Best Regards, Recruitment Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        96
+      ],
+      "id": "139bf54d-276c-4b71-a9aa-9a881474e606",
+      "name": "Send a message1",
+      "webhookId": "03e17444-89a9-4963-8d04-084a2514cb2b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZB7yH0bAdaEjQ6qc",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "383dc71c-360c-40c3-81aa-f8c29e713ae0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5229e3aab29d13b7d667d96775e6127152a921e8d176074aca1a9ddbb98009c6"
+  },
+  "id": "qNjSTy0tHIenweTJ",
+  "tags": []
+}

@@ -1,0 +1,159 @@
+{
+  "name": "AI Interview Preparation Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1KOybqSb4mEM0HEWWqrwLeYNXGJ7-xqGbGP4ISdYRGmc",
+          "mode": "list",
+          "cachedResultName": "Interview Assistant Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KOybqSb4mEM0HEWWqrwLeYNXGJ7-xqGbGP4ISdYRGmc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 245489205,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KOybqSb4mEM0HEWWqrwLeYNXGJ7-xqGbGP4ISdYRGmc/edit#gid=245489205"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "02ed2a05-4009-4560-8ff6-5121f8eeb7b0",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ft6C2YWH80s3kbJO",
+          "name": "Google Sheets Trigger OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate 10 interview questions with detailed answers for a {{$json[\"Target Job Role\"]}} candidate who is at {{$json[\"Experience Level\"]}} level.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "34a6511c-f978-4846-912e-a350ceba99bf",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        208
+      ],
+      "id": "fd09bc13-acbd-43db-9d0c-e02b2ba0568e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "IKB5v5RUAxGNrNl1",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$node[\"Google Sheets Trigger\"].json[\"Email Address\"]}}",
+        "subject": "=Assessment Test for {{$node[\"Google Sheets Trigger\"].json[\"Target Job Role\"]}}",
+        "message": "=Hello {{$node[\"Google Sheets Trigger\"].json[\"Full Name\"]}},\n\nThank you for applying for the {{$node[\"Google Sheets Trigger\"].json[\"Target Job Role\"]}} position.\n\nPlease complete the assessment test using the link below:\n\nhttps://docs.google.com/forms/d/e/1FAIpQLSc28Mwlrf-Yxg53YLfws-p6Ngu4GUJSro3z5Y1GPzJvhRzxkA/viewform\n\nPlease submit your responses before the deadline.\n\nBest Regards,\nRecruitment Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "c12b301c-f847-42d4-9c9a-80b3858dcea9",
+      "name": "Send a message",
+      "webhookId": "46736d02-1f42-4efb-9b03-7d7e4621d292",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZB7yH0bAdaEjQ6qc",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "22a51d47-996e-4439-b08a-e2b9563aa562",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5229e3aab29d13b7d667d96775e6127152a921e8d176074aca1a9ddbb98009c6"
+  },
+  "id": "sEwHS6zlyQyRPKjl",
+  "tags": []
+}
